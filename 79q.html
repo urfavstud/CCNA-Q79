@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cisco Exam Management Sheet</title>
+    <style>
+        :root {
+            --cisco-blue: #00bceb;
+            --dark-bg: #0c121d;
+            --row-even: #161f2e;
+            --row-odd: #1b2636;
+            --highlight: #00ff9d;
+            --text-main: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            border: 1px solid var(--cisco-blue);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 188, 235, 0.2);
+        }
+
+        .header {
+            background: var(--cisco-blue);
+            color: #000;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sheet-info {
+            background: #1e293b;
+            padding: 10px 20px;
+            font-size: 0.85em;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            gap: 20px;
+            color: var(--cisco-blue);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95em;
+        }
+
+        th {
+            background: #2d3748;
+            color: var(--cisco-blue);
+            text-align: left;
+            padding: 12px 15px;
+            border-bottom: 2px solid var(--cisco-blue);
+            position: sticky;
+            top: 0;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #2d3748;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) { background-color: var(--row-even); }
+        tr:nth-child(odd) { background-color: var(--row-odd); }
+        tr:hover { background-color: #243146; cursor: pointer; }
+
+        .id-col { width: 50px; font-weight: bold; color: var(--highlight); }
+        .cat-col { width: 150px; font-size: 0.8em; color: #94a3b8; }
+        .q-col { width: 350px; font-weight: 500; }
+        
+        .a-col { 
+            color: #64748b; 
+            transition: 0.3s;
+            font-style: italic;
+        }
+
+        tr:hover .a-col {
+            color: var(--text-main);
+            font-style: normal;
+        }
+
+        .status-badge {
+            background: var(--highlight);
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 10px;
+            background: #0f172a;
+            border: none;
+            border-bottom: 1px solid #334155;
+            color: white;
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <span>Cisco Systems // Exam Syllabus Sheet v2.0</span>
+        <span style="font-size: 0.8em;">Status: ADMIN_MODE</span>
+    </div>
+
+    <div class="sheet-info">
+        <span>Total Records: 79</span>
+        <span>Environment: CCNA_GLOBAL_CERT</span>
+        <span>Output: MASTER_LIST</span>
+    </div>
+
+    <input type="text" class="search-bar" id="search" placeholder="Search questions or keywords (e.g. OSPF, VLAN, IP)..." onkeyup="filterTable()">
+
+    <table id="examTable">
+        <thead>
+            <tr>
+                <th class="id-col">ID</th>
+                <th class="cat-col">Category</th>
+                <th class="q-col">Technical Question</th>
+                <th class="a-col">Detailed Answer (Hover to reveal)</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            </tbody>
+    </table>
+</div>
+
+<script>
+const questions = [
+    {id: 1, c: "Fundamentals", q: "What is a network?", a: "A group of connected devices that share resources and information. It enables communication between users and devices through data exchange across wired or wireless mediums."},
+    {id: 2, c: "Fundamentals", q: "What are the types of networks?", a: "Networks are categorized by size: LAN (Local Area), WAN (Wide Area), MAN (Metropolitan), WLAN (Wireless LAN), and PAN (Personal Area Network)."},
+    {id: 3, c: "OSI Model", q: "What are the 7 layers of OSI model?", a: "1. Physical, 2. Data Link, 3. Network, 4. Transport, 5. Session, 6. Presentation, 7. Application. It's a standard for how data moves across a network."},
+    {id: 4, c: "Transport", q: "What is TCP vs UDP?", a: "TCP is connection-oriented and reliable (uses 3-way handshake). UDP is connectionless and fast, used for real-time traffic like voice and video where speed is vital."},
+    {id: 5, c: "L2 Addressing", q: "What is a MAC address?", a: "A unique 48-bit physical hardware address burned into the NIC. It operates at Layer 2 and is expressed in hexadecimal (e.g., 00:1A:2B:3C:4D:5E)."},
+    {id: 6, c: "L3 Addressing", q: "What is an IP address?", a: "A logical address assigned to each host. IPv4 is 32-bit (dotted decimal) and IPv6 is 128-bit (hexadecimal) used for routing packets between subnets."},
+    {id: 7, c: "Addressing", q: "What are private IP ranges?", a: "Defined by RFC 1918: 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16. These are not routable on the public internet."},
+    {id: 8, c: "Routing", q: "What is a default gateway?", a: "The exit point for a local network. Traffic destined for a different subnet is sent to this address, typically the IP of the local router's interface."},
+    {id: 9, c: "Services", q: "What is DNS?", a: "Domain Name System. It resolves human-readable hostnames (www.google.com) into machine-readable IP addresses (142.250.x.x)."},
+    {id: 10, c: "Services", q: "What is DHCP?", a: "Dynamic Host Configuration Protocol. It automatically assigns IP addresses, subnet masks, and gateways to devices on a network."},
+    {id: 11, c: "Subnetting", q: "What is subnetting?", a: "The process of dividing a large network into smaller, more efficient subnets to reduce broadcast traffic and improve management."},
+    {id: 12, c: "Subnetting", q: "Subnetting 192.168.1.0/24 into /26?", a: "Borrowing 2 bits creates 4 subnets: .0, .64, .128, and .192. Each has 62 usable host addresses."},
+    {id: 13, c: "Routing", q: "What is CIDR?", a: "Classless Inter-Domain Routing. It allows for flexible network masking using prefix notation (e.g., /24) instead of rigid A, B, C classes."},
+    {id: 14, c: "Testing", q: "What is the loopback IP?", a: "127.0.0.1. Used by a host to send traffic to itself to test the local TCP/IP stack configuration."},
+    {id: 15, c: "Addressing", q: "What is APIPA?", a: "Automatic Private IP Addressing (169.254.x.x). It is assigned by Windows when a DHCP server is unreachable."},
+    {id: 16, c: "Addressing", q: "Public vs Private IP?", a: "Public IPs are globally unique and internet-routable. Private IPs are for internal use and require NAT to access the internet."},
+    {id: 17, c: "NAT", q: "What is NAT?", a: "Network Address Translation. It translates private internal IP addresses into a public IP address to allow internet access and conserve IPv4 addresses."},
+    {id: 18, c: "NAT", q: "Types of NAT?", a: "Static NAT (1:1), Dynamic NAT (pool of IPs), and PAT (Port Address Translation/NAT Overload) which uses ports to map many to one."},
+    {id: 19, c: "NAT", q: "What is PAT?", a: "Port Address Translation. It maps multiple private IPs to a single public IP by assigning unique source port numbers to each session."},
+    {id: 20, c: "Addressing", q: "What is IPv6?", a: "The next-gen protocol with 128-bit addresses. It eliminates the need for NAT and provides 340 undecillion addresses."},
+    {id: 21, c: "Switching", q: "What is a switch?", a: "A Layer 2 device that uses a MAC address table to forward frames specifically to the destination port, reducing collisions."},
+    {id: 22, c: "VLANs", q: "What is a VLAN?", a: "Virtual Local Area Network. A logical segmentation of a physical switch into multiple broadcast domains for security and performance."},
+    {id: 23, c: "VLANs", q: "Benefits of VLAN?", a: "Reduces broadcast traffic, enhances security by isolating users, and allows for easier logical management of network groups."},
+    {id: 24, c: "Switching", q: "What is trunking?", a: "A link between switches that carries traffic for multiple VLANs simultaneously, typically using the 802.1Q encapsulation standard."},
+    {id: 25, c: "Switching", q: "What is VTP?", a: "VLAN Trunking Protocol. A Cisco protocol that allows VLAN configurations (add/delete) to be synchronized across all switches in a domain."},
+    {id: 26, c: "L2 Redundancy", q: "What is STP?", a: "Spanning Tree Protocol (802.1D). It prevents Layer 2 loops in redundant networks by placing redundant ports in a blocking state."},
+    {id: 27, c: "L2 Redundancy", q: "What is RSTP?", a: "Rapid Spanning Tree Protocol (802.1w). An improved version of STP with significantly faster convergence times (seconds instead of 50s)."},
+    {id: 28, c: "Switching", q: "What is BPDU?", a: "Bridge Protocol Data Unit. Frames sent by switches to exchange STP information and elect the Root Bridge."},
+    {id: 29, c: "Security", q: "What is port security?", a: "A switch feature that limits the number of MAC addresses allowed on a port and can shut it down if an unauthorized device connects."},
+    {id: 30, c: "Switching", q: "What is EtherChannel?", a: "Aggregating multiple physical links into one logical link to increase bandwidth and provide redundancy between switches."},
+    {id: 31, c: "Routing", q: "What is a router?", a: "A Layer 3 device that routes packets between different networks based on the destination IP address using a routing table."},
+    {id: 32, c: "Routing", q: "What is static routing?", a: "Manual entry of routes into the routing table. It's stable and uses no CPU overhead but does not scale well or adapt to failures."},
+    {id: 33, c: "Routing", q: "What is dynamic routing?", a: "Routers use protocols to automatically discover the network topology and share updates, allowing for automatic rerouting if a link fails."},
+    {id: 34, c: "Protocols", q: "What is RIP?", a: "Routing Information Protocol. A distance-vector protocol using hop count (max 15) as its metric. It updates every 30 seconds."},
+    {id: 35, c: "Protocols", q: "RIPv1 vs RIPv2?", a: "v1 is classful (no subnet mask) and broadcasts. v2 is classless (supports VLSM), multicasts, and supports authentication."},
+    {id: 36, c: "Protocols", q: "What is OSPF?", a: "Open Shortest Path First. A link-state protocol using the Dijkstra algorithm. It is fast, hierarchical (areas), and highly scalable."},
+    {id: 37, c: "Protocols", q: "OSPF packet types?", a: "Hello (neighbors), DBD (database description), LSR (request), LSU (update), and LSAck (acknowledgment)."},
+    {id: 38, c: "Protocols", q: "What is EIGRP?", a: "Enhanced Interior Gateway Routing Protocol. A Cisco hybrid protocol known for extremely fast convergence and use of DUAL."},
+    {id: 39, c: "Protocols", q: "EIGRP algorithm?", a: "DUAL (Diffusing Update Algorithm). It ensures loop-free paths and keeps backup 'feasible successors' for instant recovery."},
+    {id: 40, c: "Protocols", q: "What is BGP?", a: "Border Gateway Protocol. The protocol of the Internet. A path-vector protocol used to route traffic between different Autonomous Systems."},
+    {id: 41, c: "WAN", q: "What is HDLC?", a: "High-Level Data Link Control. The default Cisco encapsulation for synchronous serial links in a WAN."},
+    {id: 42, c: "WAN", q: "What is PPP?", a: "Point-to-Point Protocol. A flexible WAN protocol that supports multi-protocol traffic, authentication (PAP/CHAP), and compression."},
+    {id: 43, c: "WAN", q: "What is MPLS?", a: "Multiprotocol Label Switching. It uses labels to forward data instead of IP lookups, making WAN traffic much faster and scalable."},
+    {id: 44, c: "WAN", q: "What is GRE tunnel?", a: "Generic Routing Encapsulation. A protocol that wraps a variety of packet types inside IP tunnels, used often for site-to-site connectivity."},
+    {id: 45, c: "VPN", q: "What is VPN?", a: "Virtual Private Network. Creates a secure, encrypted tunnel over a public network (the internet) for safe data transmission."},
+    {id: 46, c: "VPN", q: "Types of VPN?", a: "Remote Access (user-to-site) and Site-to-Site (office-to-office). IPsec is commonly used for encryption."},
+    {id: 47, c: "VPN", q: "What is IPsec?", a: "A suite of protocols used to secure IP communications by authenticating and encrypting each packet in a stream."},
+    {id: 48, c: "VPN", q: "What is DMVPN?", a: "Dynamic Multipoint VPN. A Cisco solution that allows for scalable, dynamic hub-and-spoke VPN tunnels between multiple sites."},
+    {id: 49, c: "WAN", q: "What is Metro Ethernet?", a: "Extending Ethernet technology over a metropolitan area to connect businesses. It's high speed and cost-effective compared to traditional T1/E1."},
+    {id: 50, c: "WAN", q: "What is Frame Relay?", a: "A legacy packet-switched WAN technology that uses DLCI identifiers. Largely replaced by MPLS and Broadband today."},
+    {id: 51, c: "Security", q: "What is ACL?", a: "Access Control List. A set of rules for filtering traffic based on source, destination, or port numbers to permit or deny data."},
+    {id: 52, c: "Security", q: "Types of ACL?", a: "Standard (filters by source IP only) and Extended (filters by source, destination, protocol, and port)."},
+    {id: 53, c: "Security", q: "What is DHCP snooping?", a: "A Layer 2 security feature that prevents rogue DHCP servers from assigning unauthorized IP addresses on a network."},
+    {id: 54, c: "Security", q: "What is DAI?", a: "Dynamic ARP Inspection. It validates ARP packets in a network to prevent ARP spoofing and Man-in-the-Middle attacks."},
+    {id: 55, c: "Security", q: "IPsec Functions?", a: "Confidentiality (encryption), Integrity (no tampering), and Authentication (verifying sender identity)."},
+    {id: 56, c: "Security", q: "What is AAA?", a: "Authentication (Who are you?), Authorization (What can you do?), and Accounting (What did you do?)."},
+    {id: 57, c: "Security", q: "What is RADIUS?", a: "Remote Authentication Dial-In User Service. An open AAA standard using UDP; only encrypts the password."},
+    {id: 58, c: "Security", q: "What is TACACS+?", a: "Cisco-proprietary AAA protocol. Uses TCP and encrypts the entire packet, making it more secure than RADIUS."},
+    {id: 59, c: "Redundancy", q: "What is HSRP?", a: "Hot Standby Router Protocol. Cisco-proprietary gateway redundancy. One router is active, one is standby."},
+    {id: 60, c: "Redundancy", q: "What is VRRP?", a: "Virtual Router Redundancy Protocol. An open-standard equivalent to HSRP for multi-vendor gateway redundancy."},
+    {id: 61, c: "OSPF", q: "What is OSPF DR/BDR?", a: "Designated Router and Backup Designated Router. Elected on multi-access networks to manage LSAs and reduce traffic."},
+    {id: 62, c: "OSPF", q: "How is DR elected?", a: "Based on highest interface priority. If tied, the router with the highest Router ID (RID) wins."},
+    {id: 63, c: "Routing", q: "What is redistribution?", a: "Taking routes learned from one routing protocol and injecting them into another (e.g., OSPF routes into EIGRP)."},
+    {id: 64, c: "OSPF", q: "What is a stub area?", a: "An OSPF area that does not accept external routes, reducing the size of the routing table on internal routers."},
+    {id: 65, c: "Routing", q: "What is summarization?", a: "Grouping multiple network advertisements into a single summary route to reduce routing table size and overhead."},
+    {id: 66, c: "Routing", q: "Floating static route?", a: "A static route with a higher Administrative Distance than a dynamic route, used as a backup path."},
+    {id: 67, c: "BGP", q: "BGP AD values?", a: "External BGP (eBGP) = 20. Internal BGP (iBGP) = 200. These values determine the trustworthiness of the route."},
+    {id: 68, c: "BGP", q: "What is BGP metric?", a: "BGP uses Attributes (Weight, Local Pref, AS_PATH, MED) instead of a simple metric to choose the best path."},
+    {id: 69, c: "MPLS", q: "MPLS label format?", a: "A 32-bit header with a 20-bit label, 3 bits for QoS (EXP), 1 bit for stack (S), and 8 bits for TTL."},
+    {id: 70, c: "QoS", q: "What is QoS?", a: "Quality of Service. Technologies used to prioritize mission-critical traffic (like voice) over less sensitive data."},
+    {id: 71, c: "Monitoring", q: "What is NetFlow?", a: "A Cisco protocol that collects IP traffic statistics for monitoring, accounting, and network planning."},
+    {id: 72, c: "Monitoring", q: "What is syslog?", a: "A standard for sending event notifications and error messages from network devices to a logging server."},
+    {id: 73, c: "Management", q: "What is NTP?", a: "Network Time Protocol. Used to synchronize the clocks of all network devices for accurate logging and security."},
+    {id: 74, c: "Monitoring", q: "What is SPAN?", a: "Switch Port Analyzer. Mirroring traffic from one port to another for analysis by a sniffer or IDS."},
+    {id: 75, c: "Security", q: "What is CoPP?", a: "Control Plane Policing. A feature that protects the router's CPU from being overwhelmed by management/control traffic."},
+    {id: 76, c: "Switching", q: "What is jumbo frame?", a: "An Ethernet frame with a payload larger than 1500 bytes (usually 9000), used in data centers to improve efficiency."},
+    {id: 77, c: "QoS", q: "Policing vs Shaping?", a: "Policing drops excess traffic immediately. Shaping buffers excess traffic and sends it later to smooth out the flow."},
+    {id: 78, c: "Architect.", q: "Data vs Control plane?", a: "Control plane makes routing decisions (brain). Data plane actually forwards the packets (muscle)."},
+    {id: 79, c: "Routing", q: "What is convergence?", a: "The time it takes for all routers to update their maps and agree on the network topology after a change."}
+];
+
+function populateTable() {
+    const body = document.getElementById('tableBody');
+    questions.forEach(item => {
+        const row = `<tr>
+            <td class="id-col">${item.id}</td>
+            <td class="cat-col"><span class="status-badge">${item.c}</span></td>
+            <td class="q-col">${item.q}</td>
+            <td class="a-col">${item.a}</td>
+        </tr>`;
+        body.innerHTML += row;
+    });
+}
+
+function filterTable() {
+    const input = document.getElementById('search').value.toUpperCase();
+    const rows = document.getElementById('tableBody').getElementsByTagName('tr');
+    
+    for (let i = 0; i < rows.length; i++) {
+        const text = rows[i].innerText.toUpperCase();
+        rows[i].style.display = text.indexOf(input) > -1 ? "" : "none";
+    }
+}
+
+window.onload = populateTable;
+</script>
+
+</body>
+</html>
